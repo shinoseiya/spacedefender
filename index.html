@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b17">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>SPACE DEFENDER</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <main class="cabinet">
+    <header class="top"><span class="brand"><span class="signal"></span> SPACE DEFENDER</span><span class="arcade">ARCADE</span></header>
+    <section id="hud" class="hud" aria-label="ゲーム情報" hidden>
+      <div>スコア<strong id="score">000000</strong></div>
+      <div>ベスト<strong id="best">000000</strong></div>
+      <div>ステージ<strong id="stage">01</strong></div>
+      <div>残機<strong id="lives">03</strong></div>
+      <button id="pause" class="pause" type="button" aria-label="一時停止">Ⅱ</button>
+    </section>
+    <div class="screen" id="screen" data-view="title">
+      <canvas id="field" width="360" height="540" aria-label="シューティングのプレイ画面"></canvas>
+      <section id="titleView" class="overlay title">
+        <div class="hero">
+          <div id="fleet" class="fleet" aria-hidden="true"></div>
+          <h1>SPACE<br><span>DEFENDER</span></h1>
+          <p class="best-line">ハイスコア <strong id="titleBest">000000</strong></p>
+        </div>
+        <form id="titleOptions" class="options"></form>
+        <button id="start" type="button" class="primary">ゲーム開始 <span aria-hidden="true">▶</span></button>
+        <p id="instructions" class="help"></p>
+        <p id="titleStatus" class="status" role="status" hidden></p>
+      </section>
+      <div id="clear" class="clear" hidden>STAGE CLEAR</div>
+      <section id="pauseView" class="overlay modal" hidden>
+        <h2>PAUSE</h2>
+        <form id="pauseOptions" class="options"></form>
+        <button id="calibrate" type="button">基準姿勢を再設定</button>
+        <button id="resume" type="button" class="primary">ゲーム再開 <span aria-hidden="true">▶</span></button>
+        <button type="button" data-title>タイトルに戻る</button>
+        <p id="pauseStatus" class="status" role="status" hidden></p>
+      </section>
+      <section id="overView" class="overlay modal" hidden>
+        <h2>GAME OVER</h2>
+        <p id="finalScore" class="final-score"></p>
+        <p id="result"></p>
+        <button id="retry" type="button" class="primary">再挑戦 <span aria-hidden="true">▶</span></button>
+        <button type="button" data-title>タイトルに戻る</button>
+        <p id="overStatus" class="status" role="status" hidden></p>
+      </section>
+    </div>
+    <div id="controls" class="controls" hidden>
+      <button data-input="left" type="button" aria-label="左に移動">◀</button>
+      <button data-input="right" type="button" aria-label="右に移動">▶</button>
+      <button data-input="fire" type="button">射撃 <span aria-hidden="true">✦</span></button>
+      <p id="keyboardHelp" class="help">← → / A D 移動　 ·　 Space 射撃　 ·　 Esc 停止</p>
+    </div>
+    <footer><span>SPACE DEFENDER</span><span id="offline">PWA</span></footer>
+  </main>
+  <template id="settings">
+    <fieldset>
+      <legend>操作方式</legend>
+      <div class="choices">
+        <label><input type="radio" name="mode" value="sensor"><span>傾き</span></label>
+        <label><input type="radio" name="mode" value="keyboard"><span>キーボード</span></label>
+        <label><input type="radio" name="mode" value="touch"><span>タッチ</span></label>
+      </div>
+    </fieldset>
+    <div class="settings-row">
+      <label>傾き感度 <select name="level"><option value="high">高感度</option><option value="normal">標準</option><option value="low">低感度</option></select></label>
+      <label class="sound"><input type="checkbox" name="sound"> 効果音</label>
+    </div>
+  </template>
+</body>
+</html>
